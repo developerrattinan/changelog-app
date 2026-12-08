@@ -38,4 +38,4 @@ http.createServer(async (req, res) => {
     if (e.code === 'ENOENT') { res.statusCode = 404; return res.end('Not found'); }
     console.error(e); res.statusCode = 500; res.end('Server error');
   }
-}).listen(PORT, '127.0.0.1', () => console.log(`Changelog dev server: http://127.0.0.1:${PORT}  (data: ${process.env.DATABASE_URL ? 'Neon Postgres' : '.dev-data.json'})`));
+}).listen(PORT, '127.0.0.1', async () => console.log(`Changelog dev server: http://127.0.0.1:${PORT}  (data: ${(await import('./api/_lib.js')).databaseUrl() ? 'Neon Postgres' : '.dev-data.json'})`));

@@ -54,11 +54,22 @@ export function isAuthed(req){
 }
 
 /* ---------------- Storage: Neon Postgres, or a local JSON file for development ---------------- */
+/** Find the Postgres connection string, whatever prefix the Vercel ↔ Neon integration used
+ *  (DATABASE_URL, POSTGRES_URL, STORAGE_URL, STORAGE_DATABASE_URL, …). Pooled URLs are preferred. */
+export function databaseUrl(){
+  const env = process.env;
+  for (const k of ['DATABASE_URL', 'POSTGRES_URL']) if (env[k]) return env[k];
+  const keys = Object.keys(env).filter(k => /_URL$/.test(k) && /^postgres(ql)?:\/\//.test(env[k] || ''));
+  const pooled = keys.filter(k => !/UNPOOLED|NON_POOLING|NO_SSL/.test(k));
+  const pick = (pooled.length ? pooled : keys).sort((a, b) => a.length - b.length)[0];
+  return pick ? env[pick] : '';
+}
+
 let neonStore;
 async function neonDb(){
   if (neonStore) return neonStore;
   const { neon } = await import('@neondatabase/serverless');
-  const sql = neon(process.env.DATABASE_URL);
+  const sql = neon(databaseUrl());
   await sql`CREATE TABLE IF NOT EXISTS entries (
     id text PRIMARY KEY, date text NOT NULL, site text NOT NULL, type text NOT NULL,
     topic text NOT NULL, details text NOT NULL DEFAULT '', plugin text NOT NULL DEFAULT '',
@@ -91,8 +102,8 @@ function fileDb(){
 }
 
 export async function db(){
-  if (process.env.DATABASE_URL) return neonDb();
-  if (process.env.VERCEL) throw new Error('DATABASE_URL is not set. Connect a Neon database in Vercel → Storage.');
+  if (databaseUrl()) return neonDb();
+  if (process.env.VERCEL) throw new Error('No Postgres connection string found (DATABASE_URL). Connect Neon to this project in Vercel → Storage, then Redeploy.');
   return fileDb();
 }
 
