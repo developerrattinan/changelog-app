@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rattinan.com — บันทึกการแก้ไขเว็บไซต์</title>
+<style>
+  :root{
+    --bg:#f6f4f0; --card:#ffffff; --ink:#1f2328; --muted:#6b6f76; --line:#e4e0d8;
+    --accent:#8a5a3b; --accent-ink:#fff; --warn:#b4541a; --ok:#2f7d4f; --bad:#b3261e;
+    --c1:#3b6ea5; --c2:#7a5195; --c3:#2f8f83; --c4:#d08c2f; --c5:#c4566b; --c6:#5b8c3a; --c7:#b3261e; --c8:#8d8d8d;
+    --radius:10px;
+    font-family:"Sarabun","Noto Sans Thai","Leelawadee UI","Segoe UI",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+  header.top{background:#2b2520;color:#fff;padding:18px 28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  header.top h1{margin:0;font-size:20px;font-weight:600}
+  header.top .sub{color:#cbbfb3;font-size:13px}
+  .filestatus{font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--warn)}
+  .dot.on{background:#5fc28a}
+  main{max-width:1280px;margin:0 auto;padding:20px 28px 60px}
+  .banner{background:#fff4e5;border:1px solid #f0c992;color:#7a4a0c;padding:10px 14px;border-radius:var(--radius);margin-bottom:16px;font-size:14px}
+  .banner[hidden]{display:none}
+  button,.btn{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
+  button:hover{border-color:#bfb6a8}
+  button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  button.primary:hover{filter:brightness(1.08)}
+  button.ghost{background:transparent;color:#fff;border-color:#5a5047}
+  button.danger{color:var(--bad)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:18px}
+  .toolbar label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
+  .toolbar input,.toolbar select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:120px}
+  .toolbar .spacer{flex:1}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .kpi .v{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+  .kpi .l{font-size:13px;color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .card h2{font-size:15px;margin:0 0 10px;font-weight:600}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  svg text{font-family:inherit}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;color:var(--muted);font-weight:600;cursor:pointer;user-select:none;white-space:nowrap}
+  th.nosort{cursor:default}
+  tbody tr:hover{background:#faf8f4;cursor:pointer}
+  td.date{white-space:nowrap;font-variant-numeric:tabular-nums}
+  td .det{color:var(--muted);font-size:13px;white-space:pre-line}
+  td .urls a{display:block;font-size:12px;color:var(--c1);word-break:break-all}
+  .chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+  .chip.TH{background:#eef3fa;border-color:#c9d8ec}
+  .chip.EN{background:#f3eef8;border-color:#dacbe8}
+  .chip.THEN{background:#eef7f4;border-color:#c5e3da}
+  .st-Done{color:var(--ok)} .st-Pending{color:var(--warn)} .st-Rolled{color:var(--bad)}
+  .typebar{display:inline-block;width:4px;height:14px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+  .ver{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .empty{padding:30px;text-align:center;color:var(--muted)}
+  dialog{border:none;border-radius:14px;padding:0;width:min(680px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  dialog::backdrop{background:rgba(30,25,20,.45)}
+  dialog form{padding:22px 24px}
+  dialog h3{margin:0 0 14px;font-size:18px}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .fgrid .full{grid-column:1/-1}
+  .fgrid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+  .fgrid input,.fgrid select,.fgrid textarea{font:inherit;color:var(--ink);padding:7px 9px;border:1px solid var(--line);border-radius:8px}
+  .fgrid textarea{min-height:80px;resize:vertical}
+  .plugin-only[hidden]{display:none}
+  .req{color:var(--bad)}
+  .actions{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2b2520;color:#fff;padding:9px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+  #report{display:none}
+  @media (max-width:900px){.grid2{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}}
+
+  /* ---------- Print: monthly report only ---------- */
+  @media print{
+    @page{size:A4;margin:14mm}
+    body{background:#fff;font-size:11pt}
+    header.top,main,dialog,.toast{display:none !important}
+    #report{display:block}
+    #report h1{font-size:18pt;margin:0 0 2pt}
+    #report .meta{color:#555;font-size:10pt;margin-bottom:12pt}
+    #report .sum{display:flex;gap:18pt;margin:8pt 0 14pt;font-size:10.5pt}
+    #report .sum b{font-size:14pt;display:block}
+    #report h2{font-size:13pt;margin:16pt 0 4pt;border-bottom:2px solid #333;padding-bottom:2pt;break-after:avoid}
+    #report h3{font-size:11pt;margin:10pt 0 3pt;color:#444;break-after:avoid}
+    #report table{font-size:9.5pt}
+    #report th{color:#333;cursor:default;border-bottom:1px solid #999}
+    #report td{border-bottom:1px solid #ddd}
+    #report tr{break-inside:avoid}
+    #report .sign{margin-top:30pt;display:flex;justify-content:space-between;font-size:10pt}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>บันทึกการแก้ไขเว็บไซต์ &amp; อัปเดตปลั๊กอิน</h1>
+    <div class="sub">rattinan.com — เว็บไทย (TH) และอังกฤษ (EN)</div>
+  </div>
+  <div class="filestatus">
+    <span class="dot" id="fileDot"></span><span id="fileLabel">กำลังเชื่อมต่อ…</span>
+    <button class="ghost" id="btnRefresh" title="โหลดข้อมูลล่าสุดจากเซิร์ฟเวอร์">รีเฟรช</button>
+    <button class="ghost" id="btnLogout">ออกจากระบบ</button>
+  </div>
+</header>
+
+<main>
+  <div class="banner" id="banner" hidden></div>
+
+  <div class="toolbar">
+    <label>เดือน<input type="month" id="fMonth"></label>
+    <label>เว็บไซต์
+      <select id="fSite"><option value="">ทั้งหมด</option><option value="TH">TH (รวมทั้งสองเว็บ)</option><option value="EN">EN (รวมทั้งสองเว็บ)</option></select>
+    </label>
+    <label>ประเภท<select id="fType"><option value="">ทั้งหมด</option></select></label>
+    <label>สถานะ<select id="fStatus"><option value="">ทั้งหมด</option></select></label>
+    <label>ค้นหา<input type="search" id="fQ" placeholder="หัวข้อ, รายละเอียด, ปลั๊กอิน, URL"></label>
+    <button id="btnAllMonths" title="แสดงทุกเดือน">ทุกเดือน</button>
+    <span class="spacer"></span>
+    <button id="btnExportCsv">Export CSV</button>
+    <button id="btnExportXls">Export Excel</button>
+    <button id="btnImport">Import CSV</button>
+    <button id="btnPrint">พิมพ์รายงาน / PDF</button>
+    <button class="primary" id="btnAdd">+ เพิ่มรายการ</button>
+    <input type="file" id="importFile" accept=".csv,text/csv" hidden>
+  </div>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>จำนวนการแก้ไขรายเดือน (12 เดือนล่าสุด) แยกตามประเภท</h2>
+      <div id="chartMonthly"></div>
+      <div class="legend" id="legendTypes"></div>
+    </div>
+    <div class="card">
+      <h2>แยกตามเว็บไซต์ (ช่วงที่เลือก)</h2>
+      <div id="chartSite"></div>
+      <h2 style="margin-top:18px">แยกตามประเภท (ช่วงที่เลือก)</h2>
+      <div id="chartType"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 id="tableTitle">รายการ</h2>
+    <table>
+      <thead><tr>
+        <th data-k="date">วันที่</th>
+        <th data-k="site">เว็บ</th>
+        <th data-k="type">ประเภท</th>
+        <th data-k="topic">หัวข้อ / รายละเอียด</th>
+        <th data-k="plugin">ปลั๊กอิน / เวอร์ชัน</th>
+        <th class="nosort">URL</th>
+        <th data-k="owner">ผู้ดำเนินการ</th>
+        <th data-k="status">สถานะ</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="form" novalidate>
+    <h3 id="dlgTitle">เพิ่มรายการ</h3>
+    <div class="fgrid">
+      <label><span>วันที่แก้ไข <b class="req">*</b></span><input type="date" name="date" required></label>
+      <label><span>เว็บไซต์ <b class="req">*</b></span>
+        <select name="site"><option value="TH">TH — เว็บไทย</option><option value="EN">EN — เว็บอังกฤษ</option><option value="TH+EN">TH+EN — ทั้งสองเว็บ</option></select>
+      </label>
+      <label>ประเภท<select name="type"></select></label>
+      <label>สถานะ<select name="status"></select></label>
+      <label class="full"><span>หัวข้อการแก้ไข <b class="req">*</b></span><input name="topic" required placeholder="เช่น อัปเดต Elementor / แก้ไขราคาหน้าบริการ"></label>
+      <label class="plugin-only">ชื่อปลั๊กอิน / ธีม<input name="plugin" list="pluginList" placeholder="เช่น Yoast SEO"></label>
+      <div class="plugin-only" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <label>จากเวอร์ชัน<input name="version_from" placeholder="23.1"></label>
+        <label>เป็นเวอร์ชัน<input name="version_to" placeholder="23.2"></label>
+      </div>
+      <label class="full">รายละเอียด<textarea name="details" placeholder="ทำอะไร เพราะอะไร ผลการทดสอบหลังแก้ไข"></textarea></label>
+      <label class="full">URL ที่เกี่ยวข้อง (หนึ่งบรรทัดต่อหนึ่ง URL)<textarea name="urls" style="min-height:56px" placeholder="https://www.rattinan.com/…"></textarea></label>
+      <label>ผู้ดำเนินการ<input name="owner" list="ownerList"></label>
+    </div>
+    <datalist id="pluginList"></datalist><datalist id="ownerList"></datalist>
+    <div class="actions">
+      <div><button type="button" class="danger" id="btnDelete" hidden>ลบรายการนี้</button></div>
+      <div style="display:flex;gap:8px">
+        <button type="button" id="btnCancel">ยกเลิก</button>
+        <button type="submit" class="primary" id="btnSave">บันทึก</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="loginDlg">
+  <form id="loginForm" novalidate>
+    <h3>เข้าสู่ระบบ</h3>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:14px">บันทึกการแก้ไขเว็บไซต์ rattinan.com — ใส่รหัสผ่านของทีม</p>
+    <div class="fgrid"><label class="full"><span>รหัสผ่าน</span><input type="password" name="password" autocomplete="current-password" required></label></div>
+    <div id="loginErr" style="color:var(--bad);font-size:14px;min-height:20px;margin-top:8px"></div>
+    <div class="actions"><span></span><button type="submit" class="primary">เข้าสู่ระบบ</button></div>
+  </form>
+</dialog>
+
+<div id="report"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+const COLS = ['id','date','site','type','topic','details','plugin','version_from','version_to','urls','owner','status'];
+const TYPES = [
+  ['Plugin update','อัปเดตปลั๊กอิน','--c1'],
+  ['Core/Theme update','อัปเดต WordPress / ธีม','--c2'],
+  ['Content edit','แก้ไขเนื้อหา','--c3'],
+  ['SEO','SEO','--c4'],
+  ['Design/CSS','ดีไซน์ / CSS','--c5'],
+  ['Bug fix','แก้ไขข้อผิดพลาด','--c6'],
+  ['Security','ความปลอดภัย','--c7'],
+  ['Other','อื่น ๆ','--c8'],
+];
+const TYPE_LABEL = Object.fromEntries(TYPES.map(t => [t[0], t[1]]));
+const css = getComputedStyle(document.documentElement);
+const TYPE_COLOR = Object.fromEntries(TYPES.map(t => [t[0], css.getPropertyValue(t[2]).trim()]));
+const STATUSES = [['Done','เสร็จแล้ว'],['Pending','รอดำเนินการ'],['Rolled back','ย้อนกลับแล้ว']];
+const STATUS_LABEL = Object.fromEntries(STATUSES);
+const PLUGIN_TYPES = new Set(['Plugin update','Core/Theme update']);
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let rows = [];
+const sort = {k:'date', dir:-1};
+let editingId = null;
+
+/* ---------------- CSV ---------------- */
+function parseCSV(text){
+  text = text.replace(/^﻿/, '');
+  const out = []; let row = []; let f = ''; let q = false;
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (q){
+      if (c === '"'){ if (text[i+1] === '"'){ f += '"'; i++; } else q = false; }
+      else f += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r'){
+      if (c === '\r' && text[i+1] === '\n') i++;
+      row.push(f); f = ''; out.push(row); row = [];
+    } else f += c;
+  }
+  if (f !== '' || row.length){ row.push(f); out.push(row); }
+  const data = out.filter(r => r.some(v => v.trim() !== ''));
+  if (!data.length) return [];
+  const head = data[0].map(h => h.trim());
+  return data.slice(1).map(r => {
+    const o = {}; COLS.forEach(c => { const i = head.indexOf(c); o[c] = i >= 0 ? (r[i] ?? '') : ''; });
+    return normalize(o);
+  });
+}
+function cell(v){ v = String(v ?? ''); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; }
+function toCSV(list){
+  return '﻿' + [COLS.join(','), ...list.map(r => COLS.map(c => cell(r[c])).join(','))].join('\r\n') + '\r\n';
+}
+function normalize(o){
+  const r = {}; COLS.forEach(c => r[c] = String(o[c] ?? '').trim());
+  if (!r.id) r.id = newId();
+  if (!['TH','EN','TH+EN'].includes(r.site)) r.site = 'TH';
+  if (!TYPE_LABEL[r.type]) r.type = 'Other';
+  if (!STATUS_LABEL[r.status]) r.status = 'Done';
+  r.urls = r.urls.split(/[\s]+/).filter(Boolean).join('\n');
+  return r;
+}
+const newId = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,6);
+
+/* ---------------- Server API ---------------- */
+let online = false;
+async function api(method, url, body){
+  const r = await fetch(url, { method, headers: body ? {'Content-Type':'application/json'} : {}, body: body ? JSON.stringify(body) : undefined, credentials: 'same-origin' });
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 401 && !url.startsWith('/api/login')){ showLogin(); throw new Error('กรุณาเข้าสู่ระบบ'); }
+  if (!r.ok) throw new Error(data.error || ('HTTP ' + r.status));
+  return data;
+}
+async function loadAll({quiet = false} = {}){
+  try {
+    const d = await api('GET', '/api/entries');
+    rows = d.entries.map(normalize); online = true;
+    if (!quiet) toast('โหลดข้อมูลล่าสุดแล้ว (' + rows.length + ' รายการ)');
+  } catch (e){ online = false; if (e.message !== 'กรุณาเข้าสู่ระบบ') toast('โหลดข้อมูลไม่สำเร็จ: ' + e.message); }
+  updateFileUI(); render();
+}
+function updateFileUI(){
+  $('#fileDot').classList.toggle('on', online);
+  $('#fileLabel').textContent = online ? 'ออนไลน์ · ข้อมูลกลางของทีม (' + rows.length + ' รายการ)' : 'ออฟไลน์ / ยังไม่ได้เข้าสู่ระบบ';
+  const b = $('#banner');
+  b.hidden = online;
+  b.textContent = 'ยังเชื่อมต่อเซิร์ฟเวอร์ไม่ได้ — การแก้ไขจะยังไม่ถูกบันทึก กด “รีเฟรช” เพื่อลองใหม่';
+}
+function showLogin(){
+  online = false; updateFileUI();
+  const d = $('#loginDlg'); if (!d.open){ d.showModal(); d.querySelector('input').focus(); }
+}
+
+/* ---------------- Filters ---------------- */
+const F = () => ({ month: $('#fMonth').value, site: $('#fSite').value, type: $('#fType').value, status: $('#fStatus').value, q: $('#fQ').value.trim().toLowerCase() });
+function matchSite(r, s){ return !s || r.site === s || r.site === 'TH+EN'; }
+function filtered(f = F(), {ignoreMonth = false} = {}){
+  return rows.filter(r =>
+    (ignoreMonth || !f.month || r.date.startsWith(f.month)) &&
+    matchSite(r, f.site) && (!f.type || r.type === f.type) && (!f.status || r.status === f.status) &&
+    (!f.q || [r.topic, r.details, r.plugin, r.urls, r.owner, r.version_from, r.version_to].join(' ').toLowerCase().includes(f.q)));
+}
+
+/* ---------------- Formatting ---------------- */
+const fmtDate = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('th-TH', {day:'numeric', month:'short', year:'numeric'}) : '';
+const fmtMonth = m => new Date(m + '-01T00:00:00').toLocaleDateString('th-TH', {month:'long', year:'numeric'});
+const fmtMonthShort = m => new Date(m + '-01T00:00:00').toLocaleDateString('th-TH', {month:'short', year:'2-digit'});
+const siteChip = s => `<span class="chip ${s.replace('+','')}">${s}</span>`;
+const verText = r => (r.plugin ? esc(r.plugin) : '') + (r.version_from || r.version_to ? `<div class="ver">${esc(r.version_from || '?')} → ${esc(r.version_to || '?')}</div>` : '');
+const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,10); };
+const thisMonth = () => today().slice(0,7);
+
+/* ---------------- Render ---------------- */
+function render(){
+  const f = F(); const list = filtered(f);
+  // KPIs
+  const plug = list.filter(r => PLUGIN_TYPES.has(r.type)).length;
+  const th = list.filter(r => r.site !== 'EN').length, en = list.filter(r => r.site !== 'TH').length;
+  const pend = list.filter(r => r.status === 'Pending').length;
+  $('#kpis').innerHTML = [
+    [list.length, 'รายการทั้งหมด' + (f.month ? ' — ' + fmtMonth(f.month) : ' (ทุกเดือน)')],
+    [plug, 'อัปเดตปลั๊กอิน / Core / ธีม'],
+    [th, 'เกี่ยวกับเว็บไทย (TH)'],
+    [en, 'เกี่ยวกับเว็บอังกฤษ (EN)'],
+    [pend, 'รอดำเนินการ'],
+  ].map(([v,l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+
+  renderMonthly(f);
+  renderBars('#chartSite', [['TH','เฉพาะ TH','--c1'],['EN','เฉพาะ EN','--c2'],['TH+EN','ทั้งสองเว็บ','--c3']].map(([k,l,c]) => [l, list.filter(r => r.site === k).length, css.getPropertyValue(c).trim()]));
+  renderBars('#chartType', TYPES.map(t => [t[1], list.filter(r => r.type === t[0]).length, TYPE_COLOR[t[0]]]).filter(x => x[1] > 0));
+
+  // table
+  const k = sort.k, d = sort.dir;
+  list.sort((a,b) => (a[k] || '').localeCompare(b[k] || '', 'th') * d || b.date.localeCompare(a.date));
+  $('#tableTitle').textContent = `รายการ (${list.length})`;
+  document.querySelectorAll('th[data-k]').forEach(th => th.textContent = th.textContent.replace(/ [▲▼]$/,'') + (th.dataset.k === k ? (d > 0 ? ' ▲' : ' ▼') : ''));
+  $('#tbody').innerHTML = list.length ? list.map(r => `
+    <tr data-id="${esc(r.id)}">
+      <td class="date">${fmtDate(r.date)}</td>
+      <td>${siteChip(r.site)}</td>
+      <td><span class="typebar" style="background:${TYPE_COLOR[r.type]}"></span>${esc(TYPE_LABEL[r.type])}</td>
+      <td><strong>${esc(r.topic)}</strong>${r.details ? `<div class="det">${esc(r.details)}</div>` : ''}</td>
+      <td>${verText(r)}</td>
+      <td class="urls">${r.urls.split('\n').filter(Boolean).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(u.replace(/^https?:\/\/(www\.)?/,''))}</a>`).join('')}</td>
+      <td>${esc(r.owner)}</td>
+      <td class="st-${r.status.split(' ')[0]}">${esc(STATUS_LABEL[r.status])}</td>
+    </tr>`).join('') : `<tr><td colspan="8" class="empty">ไม่มีรายการในช่วงที่เลือก — กด “+ เพิ่มรายการ”</td></tr>`;
+
+  // datalists
+  const uniq = key => [...new Set(rows.map(r => r[key]).filter(Boolean))].sort();
+  $('#pluginList').innerHTML = uniq('plugin').map(v => `<option value="${esc(v)}">`).join('');
+  $('#ownerList').innerHTML = uniq('owner').map(v => `<option value="${esc(v)}">`).join('');
+}
+
+function renderMonthly(f){
+  const end = f.month || thisMonth();
+  const months = []; let [y, m] = end.split('-').map(Number);
+  for (let i = 0; i < 12; i++){ months.unshift(`${y}-${String(m).padStart(2,'0')}`); if (--m === 0){ m = 12; y--; } }
+  const base = filtered(f, {ignoreMonth:true});
+  const data = months.map(mo => TYPES.map(t => base.filter(r => r.date.startsWith(mo) && r.type === t[0]).length));
+  const max = Math.max(1, ...data.map(a => a.reduce((s,v) => s+v, 0)));
+  const W = 640, H = 220, pl = 28, pb = 26, pt = 10, bw = (W - pl) / 12;
+  const step = max <= 5 ? 1 : Math.ceil(max / 4);
+  let g = '';
+  for (let v = 0; v <= max; v += step){
+    const yy = H - pb - (v / max) * (H - pb - pt);
+    g += `<line x1="${pl}" x2="${W}" y1="${yy}" y2="${yy}" stroke="#ece8e1"/><text x="${pl-6}" y="${yy+4}" font-size="11" text-anchor="end" fill="#888">${v}</text>`;
+  }
+  months.forEach((mo, i) => {
+    let yy = H - pb; const x = pl + i * bw + bw * 0.18, w = bw * 0.64;
+    const total = data[i].reduce((s,v) => s+v, 0);
+    data[i].forEach((v, ti) => {
+      if (!v) return; const h = (v / max) * (H - pb - pt); yy -= h;
+      g += `<rect x="${x}" y="${yy}" width="${w}" height="${Math.max(h-1,1)}" fill="${TYPE_COLOR[TYPES[ti][0]]}" rx="2"><title>${fmtMonth(mo)} — ${TYPES[ti][1]}: ${v}</title></rect>`;
+    });
+    if (total) g += `<text x="${x + w/2}" y="${yy - 4}" font-size="11" text-anchor="middle" fill="#444">${total}</text>`;
+    const sel = mo === f.month;
+    g += `<text x="${x + w/2}" y="${H - 8}" font-size="11" text-anchor="middle" fill="${sel ? '#1f2328' : '#888'}" font-weight="${sel ? 700 : 400}">${fmtMonthShort(mo)}</text>`;
+  });
+  $('#chartMonthly').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="จำนวนการแก้ไขรายเดือน">${g}</svg>`;
+  $('#legendTypes').innerHTML = TYPES.map(t => `<span><i style="background:${TYPE_COLOR[t[0]]}"></i>${t[1]}</span>`).join('');
+}
+
+function renderBars(sel, items){
+  if (!items.length || items.every(x => !x[1])){ $(sel).innerHTML = '<div style="color:#888;font-size:13px">ไม่มีข้อมูล</div>'; return; }
+  const max = Math.max(1, ...items.map(x => x[1]));
+  $(sel).innerHTML = items.map(([l, v, c]) => `
+    <div style="display:grid;grid-template-columns:120px 1fr 28px;align-items:center;gap:8px;font-size:13px;margin:5px 0">
+      <span>${esc(l)}</span>
+      <span style="background:#f1eee8;border-radius:4px;height:12px"><span style="display:block;height:12px;border-radius:4px;width:${v/max*100}%;background:${c}"></span></span>
+      <span style="text-align:right;font-variant-numeric:tabular-nums">${v}</span>
+    </div>`).join('');
+}
+
+/* ---------------- Form ---------------- */
+const form = $('#form');
+const fld = n => form.elements.namedItem(n);
+function togglePluginFields(){ document.querySelectorAll('.plugin-only').forEach(el => el.hidden = !PLUGIN_TYPES.has(fld("type").value)); }
+function openForm(r){
+  editingId = r ? r.id : null;
+  $('#dlgTitle').textContent = r ? 'แก้ไขรายการ' : 'เพิ่มรายการ';
+  $('#btnDelete').hidden = !r;
+  const v = r || { date: today(), site:'TH', type:'Plugin update', status:'Done', owner: localStorage.getItem('rtn_last_owner') || '' };
+  COLS.forEach(c => { const el = fld(c); if (el) el.value = v[c] ?? ""; });
+  togglePluginFields();
+  $('#dlg').showModal();
+  fld("topic").focus();
+}
+fld("type").addEventListener('change', togglePluginFields);
+$('#btnCancel').onclick = () => $('#dlg').close();
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!fld("date").value || !fld("topic").value.trim()){ toast('กรุณากรอกวันที่และหัวข้อ'); (fld("date").value ? fld("topic") : fld("date")).focus(); return; }
+  const o = {}; COLS.forEach(c => { const el = fld(c); o[c] = el ? el.value : ""; });
+  if (!PLUGIN_TYPES.has(o.type)){ o.plugin = o.version_from = o.version_to = ''; }
+  o.id = editingId || newId();
+  const r = normalize(o);
+  const btn = $('#btnSave'); btn.disabled = true;
+  try {
+    await api('POST', '/api/entries', { entry: r });
+    if (editingId) rows = rows.map(x => x.id === editingId ? r : x); else rows.push(r);
+    if (r.owner) localStorage.setItem('rtn_last_owner', r.owner);
+    $('#dlg').close(); render(); updateFileUI(); toast('บันทึกแล้ว');
+  } catch (err){ toast('บันทึกไม่สำเร็จ: ' + err.message); }
+  finally { btn.disabled = false; }
+});
+$('#btnDelete').onclick = async () => {
+  const r = rows.find(x => x.id === editingId);
+  if (!r || !confirm(`ลบรายการ “${r.topic}” (${fmtDate(r.date)})?
+การลบไม่สามารถย้อนกลับได้`)) return;
+  try {
+    await api('DELETE', '/api/entries?id=' + encodeURIComponent(r.id));
+    rows = rows.filter(x => x.id !== r.id);
+    $('#dlg').close(); render(); updateFileUI(); toast('ลบแล้ว');
+  } catch (err){ toast('ลบไม่สำเร็จ: ' + err.message); }
+};
+
+/* ---------------- Export / Import ---------------- */
+function download(name, content, type){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], {type}));
+  a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+const suffix = () => $('#fMonth').value || 'all';
+$('#btnExportCsv').onclick = () => download(`changelog_${suffix()}.csv`, toCSV(filtered().sort((a,b) => a.date.localeCompare(b.date))), 'text/csv;charset=utf-8');
+$('#btnExportXls').onclick = () => {
+  const list = filtered().sort((a,b) => a.date.localeCompare(b.date));
+  const head = ['วันที่','เว็บไซต์','ประเภท','หัวข้อ','รายละเอียด','ปลั๊กอิน','จากเวอร์ชัน','เป็นเวอร์ชัน','URL','ผู้ดำเนินการ','สถานะ'];
+  const body = list.map(r => [r.date, r.site, TYPE_LABEL[r.type], r.topic, r.details, r.plugin, r.version_from, r.version_to, r.urls, r.owner, STATUS_LABEL[r.status]]
+    .map(v => `<td style="mso-number-format:'\\@';vertical-align:top">${esc(v).replace(/\n/g,'<br style="mso-data-placement:same-cell">')}</td>`).join(''));
+  const html = `<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><table border="1"><tr>${head.map(h => `<th style="background:#eee">${h}</th>`).join('')}</tr>${body.map(b => `<tr>${b}</tr>`).join('')}</table></body></html>`;
+  download(`changelog_${suffix()}.xls`, '﻿' + html, 'application/vnd.ms-excel');
+};
+$('#btnImport').onclick = () => $('#importFile').click();
+$('#importFile').onchange = async e => {
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  const incoming = parseCSV(await file.text());
+  if (!incoming.length){ toast('ไม่พบรายการในไฟล์'); return; }
+  if (!confirm(`นำเข้า ${incoming.length} รายการจาก ${file.name}?
+รายการที่ id ซ้ำจะถูกเขียนทับ`)) return;
+  try {
+    const d = await api('POST', '/api/entries', { entries: incoming });
+    await loadAll({quiet:true});
+    toast(`นำเข้าแล้ว ${d.saved} รายการ` + (d.skipped ? ` (ข้าม ${d.skipped} รายการที่ไม่มีวันที่/หัวข้อ)` : ''));
+  } catch (err){ toast('นำเข้าไม่สำเร็จ: ' + err.message); }
+};
+
+/* ---------------- Print report ---------------- */
+function buildReport(){
+  const f = F(); const list = filtered(f).sort((a,b) => a.date.localeCompare(b.date));
+  const period = f.month ? 'ประจำเดือน ' + fmtMonth(f.month) : 'ทุกช่วงเวลา';
+  const groups = [['TH','เว็บไซต์ภาษาไทย (TH)'],['EN','เว็บไซต์ภาษาอังกฤษ (EN)'],['TH+EN','ทั้งสองเว็บไซต์ (TH + EN)']];
+  const tbl = items => `<table><thead><tr><th style="width:13%">วันที่</th><th style="width:30%">หัวข้อ</th><th>รายละเอียด / URL</th><th style="width:16%">ปลั๊กอิน / เวอร์ชัน</th><th style="width:12%">สถานะ</th></tr></thead><tbody>${
+    items.map(r => `<tr><td>${fmtDate(r.date)}</td><td>${esc(r.topic)}${r.owner ? `<div class="ver">โดย ${esc(r.owner)}</div>` : ''}</td><td><div style="white-space:pre-line">${esc(r.details)}</div>${r.urls ? `<div class="ver" style="word-break:break-all;white-space:pre-line">${esc(r.urls)}</div>` : ''}</td><td>${verText(r)}</td><td style="white-space:nowrap">${esc(STATUS_LABEL[r.status])}</td></tr>`).join('')}</tbody></table>`;
+  let html = `<h1>รายงานการแก้ไขเว็บไซต์ rattinan.com</h1>
+    <div class="meta">${period} · ออกรายงานวันที่ ${fmtDate(today())}</div>
+    <div class="sum">
+      <div><b>${list.length}</b>รายการทั้งหมด</div>
+      <div><b>${list.filter(r => PLUGIN_TYPES.has(r.type)).length}</b>อัปเดตปลั๊กอิน / Core / ธีม</div>
+      <div><b>${list.filter(r => r.site !== 'EN').length}</b>เกี่ยวกับเว็บ TH</div>
+      <div><b>${list.filter(r => r.site !== 'TH').length}</b>เกี่ยวกับเว็บ EN</div>
+      <div><b>${list.filter(r => r.status === 'Pending').length}</b>รอดำเนินการ</div>
+    </div>`;
+  if (!list.length) html += '<p>ไม่มีรายการในช่วงเวลานี้</p>';
+  groups.forEach(([k, label]) => {
+    const g = list.filter(r => r.site === k); if (!g.length) return;
+    html += `<h2>${label} — ${g.length} รายการ</h2>`;
+    TYPES.forEach(t => { const items = g.filter(r => r.type === t[0]); if (items.length) html += `<h3>${t[1]} (${items.length})</h3>` + tbl(items); });
+  });
+  html += `<div class="sign"><span>ผู้จัดทำ ____________________</span><span>ผู้ตรวจสอบ ____________________</span></div>`;
+  $('#report').innerHTML = html;
+}
+window.addEventListener('beforeprint', buildReport);
+$('#btnPrint').onclick = () => { buildReport(); window.print(); };
+
+/* ---------------- Misc UI ---------------- */
+let toastT;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
+
+function initSelects(){
+  const typeOpts = TYPES.map(t => `<option value="${t[0]}">${t[1]}</option>`).join('');
+  const stOpts = STATUSES.map(s => `<option value="${s[0]}">${s[1]}</option>`).join('');
+  $('#fType').insertAdjacentHTML('beforeend', typeOpts); $('#fStatus').insertAdjacentHTML('beforeend', stOpts);
+  fld("type").innerHTML = typeOpts; fld("status").innerHTML = stOpts;
+}
+
+['#fMonth','#fSite','#fType','#fStatus'].forEach(s => $(s).addEventListener('change', render));
+$('#fQ').addEventListener('input', render);
+$('#btnAllMonths').onclick = () => { $('#fMonth').value = ''; render(); };
+$('#btnAdd').onclick = () => openForm(null);
+$('#tbody').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr) openForm(rows.find(r => r.id === tr.dataset.id)); });
+document.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { const k = th.dataset.k; sort.dir = sort.k === k ? -sort.dir : (k === 'date' ? -1 : 1); sort.k = k; render(); });
+
+$('#btnRefresh').onclick = () => loadAll();
+$('#btnLogout').onclick = async () => { await api('DELETE', '/api/login').catch(() => {}); rows = []; render(); showLogin(); };
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pw = e.target.password.value; $('#loginErr').textContent = '';
+  try {
+    await api('POST', '/api/login', { password: pw });
+    e.target.reset(); $('#loginDlg').close(); await loadAll({quiet:true});
+  } catch (err){ $('#loginErr').textContent = err.message; }
+});
+$('#loginDlg').addEventListener('cancel', e => e.preventDefault()); // keep login open until signed in
+window.addEventListener('focus', () => { if (online && !$('#dlg').open) loadAll({quiet:true}); });
+
+async function init(){
+  initSelects();
+  $('#fMonth').value = thisMonth();
+  render();
+  const s = await api('GET', '/api/login').catch(() => ({authed:false}));
+  if (s.authed) await loadAll({quiet:true}); else showLogin();
+}
+init();
+})();
+</script>
+</body>
+</html>

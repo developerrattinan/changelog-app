@@ -1,0 +1,16 @@
+{
+  "name": "rattinan-changelog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Website change & plugin update log for rattinan.com (TH / EN)",
+  "scripts": {
+    "dev": "node dev-server.mjs"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  }
+}

@@ -1,0 +1,4 @@
+﻿id,date,site,type,topic,details,plugin,version_from,version_to,urls,owner,status
+sample-1,2026-12-01,TH+EN,Plugin update,อัปเดต Yoast SEO,"อัปเดตตามรอบประจำเดือน, ทดสอบหน้า sitemap แล้วปกติ",Yoast SEO,23.1,23.2,,Admin,Done
+sample-2,2026-12-03,TH,Content edit,แก้ไขราคาหน้าบริการเสริมจมูก,ปรับตารางราคาและ FAQ,,,,https://www.rattinan.com/services/facial-surgery/,Admin,Done
+sample-3,2026-12-05,EN,SEO,Fix meta description on EN home,Rewrote meta description (155 chars),,,,https://www.rattinan.com/en/,Admin,Pending
