@@ -7,30 +7,32 @@
 <link rel="icon" type="image/png" href="/icon.png">
 <style>
   :root{
-    --bg:#f4f7f7; --card:#ffffff; --ink:#1f2328; --muted:#6e6e6e; --line:#dde4e4;
-    --accent:#00abb1; --accent-ink:#002b38; --accent-text:#00747a; --accent-soft:#e0f5f5; --warn:#b4541a; --ok:#2f7d4f; --bad:#b3261e;
-    --c1:#3b6ea5; --c2:#7a5195; --c3:#2f8f83; --c4:#d08c2f; --c5:#c4566b; --c6:#5b8c3a; --c7:#b3261e; --c8:#8d8d8d;
+    --bg:#f6f4f0; --card:#ffffff; --ink:#12303b; --muted:#6e6e6e; --line:#e2ded5;
+    --accent:#00abb1; --accent-ink:#002b38; --accent-text:#00747a; --accent-soft:#e0f5f5; --warn:#b4541a; --ok:#2f7d4f; --bad:#800020;
+    --navy:#002b38; --sand:#d5d0c4; --blue:#82cee9; --pink:#f598a6; --yellow:#e8d8a1; /* brand secondary + accent: accents stay small */
+    --c1:#00a0a6; --c2:#1a5a9a; --c3:#c99a1e; --c4:#3b93c8; --c5:#e0697f; --c6:#5f8a2c; --c7:#a11f3c; --c8:#8d8d8d;
     --radius:10px;
     font-family:"Sarabun","Noto Sans Thai","Leelawadee UI","Segoe UI",system-ui,sans-serif;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
-  header.top{background:#fff;color:var(--ink);border-bottom:3px solid var(--accent);padding:18px 28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  header.top{background:#fff;color:var(--ink);padding:16px 28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
   header.top h1{margin:0;font-size:20px;font-weight:600}
   header.top .brand{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
   header.top .brand img{display:block;height:46px;width:auto}
   header.top .sub{color:var(--muted);font-size:13px}
-  nav.tabs{display:flex;gap:4px;margin-top:10px}
-  nav.tabs a{color:var(--muted);text-decoration:none;font-size:14px;padding:5px 12px;border-radius:8px}
-  nav.tabs a:hover{color:var(--accent-text)}
-  nav.tabs a[aria-current]{background:var(--accent-soft);color:var(--accent-text);font-weight:600}
+  nav.tabs{display:flex;gap:4px;background:var(--navy);padding:0 28px;border-bottom:4px solid var(--accent)}
+  nav.tabs a{color:var(--sand);text-decoration:none;font-size:15px;padding:10px 16px}
+  nav.tabs a:hover{color:#fff}
+  nav.tabs a:focus-visible{outline-color:#fff;outline-offset:-3px}
+  nav.tabs a[aria-current]{background:var(--accent);color:var(--navy);font-weight:600}
   a{color:var(--accent-text)}
   :focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
   .filestatus{font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--warn)}
   .dot.on{background:var(--ok)}
   main{max-width:1280px;margin:0 auto;padding:20px 28px 60px}
-  .banner{background:#fff4e5;border:1px solid #f0c992;color:#7a4a0c;padding:10px 14px;border-radius:var(--radius);margin-bottom:16px;font-size:14px}
+  .banner{background:#faf4df;border:1px solid #e0cc8a;color:#6b4e00;padding:10px 14px;border-radius:var(--radius);margin-bottom:16px;font-size:14px}
   .banner[hidden]{display:none}
   button,.btn{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
   button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -43,27 +45,28 @@
   .toolbar input,.toolbar select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:120px}
   .toolbar .spacer{flex:1}
   .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
-  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--k,var(--accent));border-radius:var(--radius);padding:14px 16px}
   .kpi .v{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
   .kpi .l{font-size:13px;color:var(--muted)}
+  .kpi:nth-child(5n+2){--k:var(--navy)} .kpi:nth-child(5n+3){--k:var(--blue)} .kpi:nth-child(5n+4){--k:var(--yellow)} .kpi:nth-child(5n){--k:var(--pink)}
   .grid2{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:18px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-  .card h2{font-size:15px;margin:0 0 10px;font-weight:600}
+  .card h2{font-size:15px;margin:0 0 10px;font-weight:600;color:var(--navy);border-left:4px solid var(--accent);padding-left:10px;line-height:1.35}
   .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:8px}
   .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-  svg text{font-family:inherit}
+  svg{overflow:visible} svg text{font-family:inherit}
   table{width:100%;border-collapse:collapse;font-size:14px}
   th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font-size:12px;color:var(--muted);font-weight:600;cursor:pointer;user-select:none;white-space:nowrap}
+  th{font-size:12px;color:var(--navy);background:#efece5;font-weight:600;cursor:pointer;user-select:none;white-space:nowrap}
   th.nosort{cursor:default}
-  tbody tr:hover{background:#f2fafa;cursor:pointer}
+  tbody tr:hover{background:#eef8f8;cursor:pointer}
   td.date{white-space:nowrap;font-variant-numeric:tabular-nums}
   td .det{color:var(--muted);font-size:13px;white-space:pre-line}
-  td .urls a{display:block;font-size:12px;color:var(--c1);word-break:break-all}
+  td .urls a{display:block;font-size:12px;color:var(--accent-text);word-break:break-all}
   .chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
-  .chip.TH{background:#eef3fa;border-color:#c9d8ec}
-  .chip.EN{background:#f3eef8;border-color:#dacbe8}
-  .chip.THEN{background:#eef7f4;border-color:#c5e3da}
+  .chip.TH{background:#e3f4fb;border-color:var(--blue)}
+  .chip.EN{background:#fdecef;border-color:var(--pink)}
+  .chip.THEN{background:#faf4df;border-color:#e0cc8a}
   .st-Done{color:var(--ok)} .st-Pending{color:var(--warn)} .st-Rolled{color:var(--bad)}
   .typebar{display:inline-block;width:4px;height:14px;border-radius:2px;margin-right:6px;vertical-align:-2px}
   .ver{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -90,7 +93,7 @@
   @media print{
     @page{size:A4;margin:14mm}
     body{background:#fff;font-size:11pt}
-    header.top,main,dialog,.toast{display:none !important}
+    header.top,nav.tabs,main,dialog,.toast{display:none !important}
     #report{display:block}
     #report h1{font-size:18pt;margin:0 0 2pt}
     #report .meta{color:#555;font-size:10pt;margin-bottom:12pt}
@@ -99,7 +102,7 @@
     #report h2{font-size:13pt;margin:16pt 0 4pt;border-bottom:2px solid #333;padding-bottom:2pt;break-after:avoid}
     #report h3{font-size:11pt;margin:10pt 0 3pt;color:#444;break-after:avoid}
     #report table{font-size:9.5pt}
-    #report th{color:#333;cursor:default;border-bottom:1px solid #999}
+    #report th{color:#333;background:none;cursor:default;border-bottom:1px solid #999}
     #report td{border-bottom:1px solid #ddd}
     #report tr{break-inside:avoid}
     #report .sign{margin-top:30pt;display:flex;justify-content:space-between;font-size:10pt}
@@ -113,7 +116,6 @@
     <div>
     <h1>บันทึกการแก้ไขเว็บไซต์ &amp; อัปเดตปลั๊กอิน</h1>
     <div class="sub">rattinan.com — เว็บไทย (TH) และอังกฤษ (EN)</div>
-    <nav class="tabs" aria-label="เมนูหลัก"><a href="/" aria-current="page">บันทึกการแก้ไข</a><a href="/plugins.html">Plugin</a></nav>
     </div>
   </div>
   <div class="filestatus">
@@ -122,6 +124,7 @@
     <button class="ghost" id="btnLogout">ออกจากระบบ</button>
   </div>
 </header>
+<nav class="tabs" aria-label="เมนูหลัก"><a href="/" aria-current="page">บันทึกการแก้ไข</a><a href="/plugins.html">Plugin</a></nav>
 
 <main>
   <div class="banner" id="banner" hidden></div>
