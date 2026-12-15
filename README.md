@@ -63,5 +63,7 @@ npm run dev                      # เปิด http://127.0.0.1:3000
 - `api/scans.js` รับและแสดงผลสแกน ตาราง `plugin_scans` ถูกสร้างให้อัตโนมัติ
 - ใน Vercel → **Settings → Environment Variables** เพิ่ม `SCAN_TOKEN` (สุ่มอย่างน้อย 32 ตัวอักษร) แล้ว Redeploy
 - เครื่องที่สแกนใช้ `plugin-monitor/push_scan.py` ส่งผล โดยใส่ `SCAN_URL` และ `SCAN_TOKEN` ใน `plugin-monitor/scan.env`
-- `SCAN_TOKEN` เพิ่มผลสแกนได้อย่างเดียว อ่านหรือแก้บันทึกการแก้ไขไม่ได้
+- `SCAN_TOKEN` เพิ่มผลสแกนและอ่านรายการ license ได้เท่านั้น อ่านหรือแก้บันทึกการแก้ไขไม่ได้
+- `api/licenses.js` เก็บวันหมดอายุ license ที่ทีมกรอก (ไม่เก็บ license key) ตาราง `plugin_licenses` ถูกสร้างให้อัตโนมัติ
+- อีเมลเตือน license ส่งโดยงานรายวันบนเครื่องที่รัน `plugin-monitor/license_reminders.py`
 - ทดสอบโค้ด: `npm test`

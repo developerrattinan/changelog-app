@@ -3,4 +3,5 @@ node_modules/
 !.env.example
 .dev-data.json
 .dev-scans.json
+.dev-licenses.json
 .vercel
