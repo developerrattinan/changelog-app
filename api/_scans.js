@@ -17,7 +17,8 @@ export function normalizeScan(o){
   if (!o || typeof o !== 'object') return null;
   const at = String(o.scanned_at ?? '');
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(at) || Number.isNaN(Date.parse(at))) return null;
-  const r = { scanned_at: at };
+  const ver = v => /^\d[\d.]{0,19}$/.test(String(v ?? '')) ? String(v) : ''; // '' = not found by the scan
+  const r = { scanned_at: at, wordpress: { th: ver(o.wordpress?.th), en: ver(o.wordpress?.en) } };
   for (const [name, cols] of Object.entries(TABLES)){
     const rows = o[name];
     if (!Array.isArray(rows) || rows.length > MAX_ROWS) return null;
@@ -31,6 +32,11 @@ export function diffScans(prev, cur){
   if (!prev || !cur) return [];
   const out = [];
   const index = (rows, key) => new Map(rows.map(r => [key(r), r]));
+
+  for (const [site, k] of [['TH','th'],['EN','en']]){
+    const a = prev.wordpress?.[k], b = cur.wordpress?.[k];
+    if (a && b && a !== b) out.push({ kind: 'version', name: 'WordPress', site, from: a, to: b });
+  }
 
   const before = index(prev.plugins, r => r.plugin), now = index(cur.plugins, r => r.plugin);
   for (const [name, b] of now){

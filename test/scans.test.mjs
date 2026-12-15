@@ -81,6 +81,16 @@ test('diff ignores note-only edits and pages that failed to load', () => {
   assert.deepEqual(diffScans(prev, scan('b', { plugins: [], page_matrix: m('0'), schema: s('Y') })).map(c => c.kind), ['removed', 'page', 'schema']);
   assert.deepEqual(diffScans(null, prev), []);
 });
+test('WordPress versions are kept and compared; unknown ones are not a change', () => {
+  const s = (at, wordpress) => normalizeScan(scan(at, { wordpress }));
+  const a = s('2026-12-08T09:58:00Z', { th: '', en: '7.0.7' }), b = s('2026-12-15T09:00:00Z', { th: '7.2', en: '7.2' });
+  assert.deepEqual(b.wordpress, { th: '7.2', en: '7.2' });
+  assert.deepEqual(diffScans(a, b), [{ kind: 'version', name: 'WordPress', site: 'EN', from: '7.0.7', to: '7.2' }]);
+  assert.deepEqual(s('2026-12-08T09:58:00Z', { th: '<b>', en: null }).wordpress, { th: '', en: '' });
+  const old = scan('2026-12-01T00:00:00Z'); // stored before this field existed
+  assert.deepEqual(normalizeScan(old).wordpress, { th: '', en: '' });
+  assert.deepEqual(diffScans(old, b), []);
+});
 test('normalize keeps known columns only', () => {
   const r = normalizeScan(scan('2026-12-08T09:58:00Z', { plugins: [{ ...plugin('A'), evil: 'x' }] }));
   assert.equal('evil' in r.plugins[0], false);

@@ -31,7 +31,7 @@
   .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
   .toolbar label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
   .toolbar input,.toolbar select{color:var(--ink);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:140px;font-size:15px}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
   .kpi .v{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
   .kpi .l{font-size:13px;color:var(--muted)}
@@ -160,7 +160,10 @@ function render(){
   $('#fScan').innerHTML = data.scans.map((d, i) => `<option value="${esc(d)}"${d === s.scanned_at ? ' selected' : ''}>${esc(fmt(d))}${i ? '' : ' (ล่าสุด)'}</option>`).join('');
 
   const count = f => s.plugins.filter(f).length;
+  const wp = s.wordpress || {}, wpDiffers = wp.th && wp.en && wp.th !== wp.en;
   $('#kpis').innerHTML = [
+    ['WordPress TH', esc(wp.th || 'ไม่ทราบ'), wpDiffers ? 'bad' : ''],
+    ['WordPress EN', esc(wp.en || 'ไม่ทราบ'), wpDiffers ? 'bad' : ''],
     ['Plugin ที่พบ', s.plugins.length],
     ['เวอร์ชันไม่ตรงกัน', count(p => p.status === 'Both - version differs')],
     ['มีฝั่งเดียว', count(p => / only$/.test(p.status))],
