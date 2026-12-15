@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rattinan.com — Plugin TH / EN</title>
+<style>
+  :root{
+    --bg:#f6f4f0; --card:#ffffff; --ink:#1f2328; --muted:#6b6f76; --line:#e4e0d8;
+    --accent:#8a5a3b; --accent-ink:#fff; --warn:#b4541a; --ok:#2f7d4f; --bad:#b3261e;
+    --radius:10px;
+    font-family:"Sarabun","Noto Sans Thai","Leelawadee UI","Segoe UI",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+  header.top{background:#2b2520;color:#fff;padding:18px 28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  header.top h1{margin:0;font-size:20px;font-weight:600}
+  header.top .sub{color:#cbbfb3;font-size:13px}
+  nav.tabs{display:flex;gap:4px;margin-top:10px}
+  nav.tabs a{color:#cbbfb3;text-decoration:none;font-size:14px;padding:5px 12px;border-radius:8px}
+  nav.tabs a:hover{color:#fff}
+  nav.tabs a[aria-current]{background:#4a4038;color:#fff}
+  .right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+  main{max-width:1280px;margin:0 auto;padding:20px 28px 60px}
+  button,select,input{font:inherit}
+  button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
+  button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  button.ghost{background:transparent;color:#fff;border-color:#5a5047}
+  .banner{background:#fff4e5;border:1px solid #f0c992;color:#7a4a0c;padding:10px 14px;border-radius:var(--radius);margin-bottom:16px;font-size:14px}
+  [hidden]{display:none !important}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+  .toolbar label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
+  .toolbar input,.toolbar select{color:var(--ink);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:140px;font-size:15px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .kpi .v{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+  .kpi .l{font-size:13px;color:var(--muted)}
+  .kpi.bad .v{color:var(--bad)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:18px}
+  .card h2{font-size:16px;margin:0 0 10px;font-weight:600}
+  .hint{color:var(--muted);font-size:13px}
+  .scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}
+  th{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+  td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+  td .note{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+  #plugins table{min-width:820px} #issues table{min-width:640px} #schema table{min-width:640px} #matrix table{min-width:820px}
+  #matrix th,#matrix td{text-align:center;vertical-align:middle;white-space:nowrap}
+  #matrix th:first-child,#matrix td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+  #matrix .en{border-right:1px solid var(--line)}
+  .yes{color:var(--ok);font-weight:700} .no{color:#8a8d92}
+  .group td{font-weight:600;font-size:13px;background:#faf8f4 !important}
+  .chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+  .chip.High,.chip.version{background:#fdecea;border-color:#f2c4bf;color:var(--bad)}
+  .chip.Medium,.chip.one{background:#fff4e5;border-color:#f0c992;color:#7a4a0c}
+  .chip.same{background:#eaf5ee;border-color:#c0dfca;color:var(--ok)}
+  ul.changes{margin:0;padding:0;list-style:none}
+  ul.changes li{padding:7px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+  ul.changes li:last-child{border-bottom:0}
+  .empty{padding:24px;text-align:center;color:var(--muted)}
+  dialog{border:none;border-radius:14px;padding:0;width:min(440px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  dialog::backdrop{background:rgba(30,25,20,.45)}
+  dialog form{padding:22px 24px}
+  dialog h3{margin:0 0 14px;font-size:18px}
+  dialog label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+  dialog input{color:var(--ink);padding:7px 9px;border:1px solid var(--line);border-radius:8px}
+  dialog .actions{display:flex;justify-content:flex-end;margin-top:12px}
+  @media (max-width:600px){header.top{padding:16px}main{padding:16px 16px 48px}.card{padding:14px}
+    #issues table{min-width:0} #issues thead{display:none} #issues tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+    #issues td{display:inline-block;border:0;padding:2px 6px 2px 0} #issues td:nth-child(n+3){display:block;overflow-wrap:anywhere} #issues td:nth-child(4)::before{content:'วิธีแก้: ';color:var(--muted)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Plugin บนเว็บ TH และ EN</h1>
+    <div class="sub">rattinan.com — ผลสแกนรายสัปดาห์</div>
+    <nav class="tabs" aria-label="เมนูหลัก"><a href="/">บันทึกการแก้ไข</a><a href="/plugins.html" aria-current="page">Plugin</a></nav>
+  </div>
+  <div class="right">
+    <button class="ghost" id="btnRefresh">รีเฟรช</button>
+    <button class="ghost" id="btnLogout">ออกจากระบบ</button>
+  </div>
+</header>
+
+<main>
+  <div class="banner" id="banner" role="status">กำลังโหลด…</div>
+  <div id="content" hidden>
+    <div class="toolbar"><label>รอบสแกน<select id="fScan"></select></label></div>
+    <section class="kpis" id="kpis"></section>
+    <section class="card"><h2>ปัญหาที่ควรแก้</h2><div class="scroll" id="issues"></div></section>
+    <section class="card"><h2>เปลี่ยนจากรอบก่อน</h2><div id="changes"></div></section>
+    <section class="card">
+      <h2 id="pluginTitle">รายการ plugin</h2>
+      <div class="toolbar">
+        <label>ค้นหา<input type="search" id="fQ" placeholder="ชื่อ, หมวด, หมายเหตุ"></label>
+        <label>สถานะ<select id="fStatus"></select></label>
+      </div>
+      <div class="scroll" id="plugins"></div>
+    </section>
+    <section class="card"><h2>การโหลดรายหน้า</h2><p class="hint">ตรวจจากหน้าตัวอย่างประเภทละ 1 หน้าต่อภาษา ✓ = โหลด, – = ไม่โหลด, ? = เปิดหน้าไม่ได้</p><div class="scroll" id="matrix"></div></section>
+    <section class="card"><h2>Schema รายหน้า</h2><div class="scroll" id="schema"></div></section>
+  </div>
+</main>
+
+<dialog id="loginDlg">
+  <form id="loginForm" novalidate>
+    <h3>เข้าสู่ระบบ</h3>
+    <label>รหัสผ่านของทีม<input type="password" name="password" autocomplete="current-password" required></label>
+    <div id="loginErr" role="alert" style="color:var(--bad);font-size:14px;min-height:20px;margin-top:8px"></div>
+    <div class="actions"><button type="submit" class="primary">เข้าสู่ระบบ</button></div>
+  </form>
+</dialog>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SITE = 'https://www.rattinan.com';
+const STATUS = {
+  'Both - same': ['เหมือนกันทั้งสองเว็บ','same'],
+  'Both - version differs': ['เวอร์ชันไม่ตรงกัน','version'],
+  'Both - loads differently': ['โหลดไฟล์ต่างกัน',''],
+  'TH only': ['เฉพาะ TH','one'],
+  'EN only': ['เฉพาะ EN','one'],
+};
+const statusText = s => STATUS[s]?.[0] ?? s;
+const fmt = at => new Date(at).toLocaleString('th-TH', { dateStyle:'medium', timeStyle:'short', timeZone:'Asia/Bangkok' });
+let data = null;
+
+async function api(method, url, body){
+  const r = await fetch(url, { method, headers: body ? {'Content-Type':'application/json'} : {}, body: body ? JSON.stringify(body) : undefined, credentials:'same-origin' });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && !url.startsWith('/api/login')){
+    if (!$('#loginDlg').open) $('#loginDlg').showModal();
+    throw new Error('กรุณาเข้าสู่ระบบ');
+  }
+  if (!r.ok) throw new Error(d.error || 'HTTP ' + r.status);
+  return d;
+}
+function banner(text){ $('#banner').textContent = text; $('#banner').hidden = !text; }
+
+async function load(at){
+  try {
+    data = await api('GET', '/api/scans' + (at ? '?at=' + encodeURIComponent(at) : ''));
+    if (!data.scan){ $('#content').hidden = true; return banner('ยังไม่มีผลสแกนในระบบ ผลจะขึ้นที่นี่หลังการสแกนรอบถัดไป'); }
+    render();
+  } catch (e){ data = null; $('#content').hidden = true; banner(e.message === 'กรุณาเข้าสู่ระบบ' ? e.message : 'โหลดข้อมูลไม่สำเร็จ: ' + e.message); }
+}
+
+function render(){
+  const s = data.scan;
+  const incomplete = s.issues.some(i => i.area === 'Scan');
+  const days = Math.floor((Date.now() - Date.parse(data.scans[0])) / 864e5);
+  banner(incomplete ? 'รอบนี้สแกนบางหน้าไม่สำเร็จ รายการที่ขึ้นว่าหายหรือมีฝั่งเดียวอาจไม่ตรงความจริง'
+    : days > 9 ? `ผลสแกนล่าสุดผ่านมา ${days} วันแล้ว การสแกนรายสัปดาห์อาจไม่ทำงาน` : '');
+  $('#content').hidden = false;
+  $('#fScan').innerHTML = data.scans.map((d, i) => `<option value="${esc(d)}"${d === s.scanned_at ? ' selected' : ''}>${esc(fmt(d))}${i ? '' : ' (ล่าสุด)'}</option>`).join('');
+
+  const count = f => s.plugins.filter(f).length;
+  $('#kpis').innerHTML = [
+    ['Plugin ที่พบ', s.plugins.length],
+    ['เวอร์ชันไม่ตรงกัน', count(p => p.status === 'Both - version differs')],
+    ['มีฝั่งเดียว', count(p => / only$/.test(p.status))],
+    ['ปัญหาระดับ High', s.issues.filter(i => i.priority === 'High').length, 'bad'],
+  ].map(([l, v, c]) => `<div class="kpi ${v ? c || '' : ''}"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+
+  $('#issues').innerHTML = s.issues.length ? `<table><thead><tr><th>ระดับ</th><th>ด้าน</th><th>ปัญหา</th><th>วิธีแก้</th></tr></thead><tbody>${
+    s.issues.map(i => `<tr><td><span class="chip ${esc(i.priority)}">${esc(i.priority)}</span></td><td>${esc(i.area)}</td><td>${esc(i.issue)}</td><td>${esc(i.action)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">ไม่พบปัญหา</div>';
+
+  const loaded = v => v === '1' ? 'โหลด' : 'ไม่โหลด';
+  const line = c => ({
+    added: `พบใหม่: <b>${esc(c.name)}</b> (${esc(statusText(c.to))})`,
+    removed: `ไม่พบแล้ว: <b>${esc(c.name)}</b> (เดิม ${esc(statusText(c.from))})`,
+    version: `<b>${esc(c.name)}</b> ฝั่ง ${esc(c.site)}: เวอร์ชัน ${esc(c.from)} → ${esc(c.to)}`,
+    status: `<b>${esc(c.name)}</b>: ${esc(statusText(c.from))} → ${esc(statusText(c.to))}`,
+    page: `<b>${esc(c.name)}</b> ฝั่ง ${esc(c.site)} หน้า ${esc(c.page)}: ${loaded(c.from)} → ${loaded(c.to)}`,
+    schema: `Schema หน้า <b>${esc(c.name)}</b> ฝั่ง ${esc(c.site)}: ${esc(c.from)} → ${esc(c.to)}`,
+  })[c.kind] || '';
+  $('#changes').innerHTML = !data.previous_at ? '<div class="empty">ยังไม่มีรอบก่อนให้เทียบ</div>'
+    : `<p class="hint" style="margin-top:0">เทียบกับ ${esc(fmt(data.previous_at))}</p>` + (data.changes.length ? `<ul class="changes">${data.changes.map(c => `<li>${line(c)}</li>`).join('')}</ul>` : '<div class="empty">ไม่มีการเปลี่ยนแปลง</div>');
+
+  const keep = $('#fStatus').value;
+  const found = [...new Set(s.plugins.map(p => p.status))].sort();
+  $('#fStatus').innerHTML = '<option value="">ทั้งหมด</option>' + found.map(v => `<option value="${esc(v)}">${esc(statusText(v))}</option>`).join('');
+  $('#fStatus').value = found.includes(keep) ? keep : '';
+  renderPlugins(); renderMatrix(s);
+
+  const link = (path, text) => `${esc(text)}<div class="note">${/^\/(?!\/)/.test(path) ? `<a href="${esc(SITE + path)}" target="_blank" rel="noopener">${esc(path)}</a>` : esc(path)}</div>`;
+  $('#schema').innerHTML = `<table><thead><tr><th>ประเภทหน้า</th><th>TH</th><th>EN</th></tr></thead><tbody>${
+    s.schema.map(r => `<tr><td>${esc(r.page_type)}</td><td>${link(r.th_url, r.th_schema)}</td><td>${link(r.en_url, r.en_schema)}</td></tr>`).join('')}</tbody></table>`;
+}
+
+function renderPlugins(){
+  const q = $('#fQ').value.trim().toLowerCase(), st = $('#fStatus').value;
+  const all = data.scan.plugins;
+  const list = all.filter(p => (!st || p.status === st) && (!q || [p.plugin, p.category, p.note].join(' ').toLowerCase().includes(q)));
+  const ver = (has, v) => has !== 'Yes' ? '<span class="no">ไม่มี</span>' : v && v !== '-' ? esc(v) : '<span class="yes">มี</span>';
+  $('#pluginTitle').textContent = `รายการ plugin (${list.length === all.length ? all.length : list.length + ' จาก ' + all.length})`;
+  $('#plugins').innerHTML = list.length ? `<table><thead><tr><th>Plugin</th><th>หมวด</th><th>สถานะ</th><th>TH</th><th>EN</th><th>พบจาก</th></tr></thead><tbody>${
+    list.map(p => `<tr><td><b>${esc(p.plugin)}</b>${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}</td><td>${esc(p.category)}</td>
+      <td><span class="chip ${STATUS[p.status]?.[1] ?? ''}">${esc(statusText(p.status))}</span></td><td class="n">${ver(p.th_installed, p.th_version)}</td><td class="n">${ver(p.en_installed, p.en_version)}</td><td>${esc(p.detected_by)}</td></tr>`).join('')}</tbody></table>`
+    : '<div class="empty">ไม่พบ plugin ตามตัวกรองนี้</div>';
+}
+
+function renderMatrix(s){
+  const pages = [...new Set(s.page_matrix.map(r => r.page_type))];
+  const cells = new Map(s.page_matrix.map(r => [[r.group, r.item, r.page_type, r.site].join('|'), r.loaded]));
+  const mark = v => v === '1' ? '<span class="yes" aria-label="โหลด">✓</span>' : v === '0' ? '<span class="no" aria-label="ไม่โหลด">–</span>' : '<span class="no" aria-label="ไม่มีข้อมูล">?</span>';
+  const body = [['plugin','Plugin'],['tracking','Tracking และอื่นๆ']].map(([g, label]) => {
+    const items = [...new Set(s.page_matrix.filter(r => r.group === g).map(r => r.item))];
+    return `<tr class="group"><td>${label}</td><td colspan="${pages.length * 2}"></td></tr>` + items.map(it => `<tr><td>${esc(it)}</td>${
+      pages.map(p => `<td>${mark(cells.get([g, it, p, 'TH'].join('|')))}</td><td class="en">${mark(cells.get([g, it, p, 'EN'].join('|')))}</td>`).join('')}</tr>`).join('');
+  }).join('');
+  $('#matrix').innerHTML = `<table><thead><tr><th rowspan="2">รายการ</th>${pages.map(p => `<th colspan="2" class="en">${esc(p)}</th>`).join('')}</tr><tr>${pages.map((p, i) => `<th${i ? '' : ' style="position:static;text-align:center"'}>TH</th><th class="en">EN</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>`;
+}
+
+$('#fScan').addEventListener('change', e => load(e.target.value));
+$('#fQ').addEventListener('input', renderPlugins);
+$('#fStatus').addEventListener('change', renderPlugins);
+$('#btnRefresh').addEventListener('click', () => load());
+$('#btnLogout').addEventListener('click', async () => { try { await api('DELETE', '/api/login'); } catch {} location.reload(); });
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  try {
+    await api('POST', '/api/login', { password: e.target.password.value });
+    e.target.reset(); $('#loginErr').textContent = ''; $('#loginDlg').close(); load();
+  } catch (err){ $('#loginErr').textContent = err.message; }
+});
+load();
+})();
+</script>
+</body>
+</html>

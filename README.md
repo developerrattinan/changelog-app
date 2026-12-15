@@ -57,3 +57,11 @@ npm run dev                      # เปิด http://127.0.0.1:3000
 - เปลี่ยน `SESSION_SECRET` แล้ว Redeploy = ทุกคนถูกออกจากระบบ (ใช้เมื่อเปลี่ยนรหัสผ่าน)
 - หน้าเว็บตั้ง `noindex` ไม่ให้ Google เก็บ
 - ข้อมูลสำรอง: กด Export CSV เป็นระยะ หรือใช้ระบบ backup ของ Neon
+
+## หน้า Plugin (ผลสแกนรายสัปดาห์)
+- หน้า `/plugins.html` ใช้รหัสผ่านทีมเดียวกัน ดูได้อย่างเดียว และเลือกดูรอบเก่าได้
+- `api/scans.js` รับและแสดงผลสแกน ตาราง `plugin_scans` ถูกสร้างให้อัตโนมัติ
+- ใน Vercel → **Settings → Environment Variables** เพิ่ม `SCAN_TOKEN` (สุ่มอย่างน้อย 32 ตัวอักษร) แล้ว Redeploy
+- เครื่องที่สแกนใช้ `plugin-monitor/push_scan.py` ส่งผล โดยใส่ `SCAN_URL` และ `SCAN_TOKEN` ใน `plugin-monitor/scan.env`
+- `SCAN_TOKEN` เพิ่มผลสแกนได้อย่างเดียว อ่านหรือแก้บันทึกการแก้ไขไม่ได้
+- ทดสอบโค้ด: `npm test`

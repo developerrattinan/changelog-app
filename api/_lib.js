@@ -28,7 +28,7 @@ const COOKIE = 'cl_session';
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 const secret = () => process.env.SESSION_SECRET || process.env.APP_PASSWORD || '';
 const sign = v => crypto.createHmac('sha256', secret()).update(v).digest('base64url');
-const sameText = (a, b) => {
+export const sameText = (a, b) => {
   const x = crypto.createHash('sha256').update(String(a)).digest();
   const y = crypto.createHash('sha256').update(String(b)).digest();
   return crypto.timingSafeEqual(x, y);

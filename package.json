@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Website change & plugin update log for rattinan.com (TH / EN)",
   "scripts": {
-    "dev": "node dev-server.mjs"
+    "dev": "node dev-server.mjs",
+    "test": "node --test test/*.test.mjs"
   },
   "engines": {
     "node": ">=20.12"

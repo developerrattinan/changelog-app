@@ -17,6 +17,10 @@
   header.top{background:#2b2520;color:#fff;padding:18px 28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
   header.top h1{margin:0;font-size:20px;font-weight:600}
   header.top .sub{color:#cbbfb3;font-size:13px}
+  nav.tabs{display:flex;gap:4px;margin-top:10px}
+  nav.tabs a{color:#cbbfb3;text-decoration:none;font-size:14px;padding:5px 12px;border-radius:8px}
+  nav.tabs a:hover{color:#fff}
+  nav.tabs a[aria-current]{background:#4a4038;color:#fff}
   .filestatus{font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--warn)}
   .dot.on{background:#5fc28a}
@@ -101,6 +105,7 @@
   <div>
     <h1>บันทึกการแก้ไขเว็บไซต์ &amp; อัปเดตปลั๊กอิน</h1>
     <div class="sub">rattinan.com — เว็บไทย (TH) และอังกฤษ (EN)</div>
+    <nav class="tabs" aria-label="เมนูหลัก"><a href="/" aria-current="page">บันทึกการแก้ไข</a><a href="/plugins.html">Plugin</a></nav>
   </div>
   <div class="filestatus">
     <span class="dot" id="fileDot"></span><span id="fileLabel">กำลังเชื่อมต่อ…</span>
