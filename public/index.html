@@ -4,34 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rattinan.com — บันทึกการแก้ไขเว็บไซต์</title>
+<link rel="icon" type="image/png" href="/icon.png">
 <style>
   :root{
-    --bg:#f6f4f0; --card:#ffffff; --ink:#1f2328; --muted:#6b6f76; --line:#e4e0d8;
-    --accent:#8a5a3b; --accent-ink:#fff; --warn:#b4541a; --ok:#2f7d4f; --bad:#b3261e;
+    --bg:#f4f7f7; --card:#ffffff; --ink:#1f2328; --muted:#6e6e6e; --line:#dde4e4;
+    --accent:#00abb1; --accent-ink:#002b38; --accent-text:#00747a; --accent-soft:#e0f5f5; --warn:#b4541a; --ok:#2f7d4f; --bad:#b3261e;
     --c1:#3b6ea5; --c2:#7a5195; --c3:#2f8f83; --c4:#d08c2f; --c5:#c4566b; --c6:#5b8c3a; --c7:#b3261e; --c8:#8d8d8d;
     --radius:10px;
     font-family:"Sarabun","Noto Sans Thai","Leelawadee UI","Segoe UI",system-ui,sans-serif;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
-  header.top{background:#2b2520;color:#fff;padding:18px 28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  header.top{background:#fff;color:var(--ink);border-bottom:3px solid var(--accent);padding:18px 28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
   header.top h1{margin:0;font-size:20px;font-weight:600}
-  header.top .sub{color:#cbbfb3;font-size:13px}
+  header.top .brand{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+  header.top .brand img{display:block;height:46px;width:auto}
+  header.top .sub{color:var(--muted);font-size:13px}
   nav.tabs{display:flex;gap:4px;margin-top:10px}
-  nav.tabs a{color:#cbbfb3;text-decoration:none;font-size:14px;padding:5px 12px;border-radius:8px}
-  nav.tabs a:hover{color:#fff}
-  nav.tabs a[aria-current]{background:#4a4038;color:#fff}
+  nav.tabs a{color:var(--muted);text-decoration:none;font-size:14px;padding:5px 12px;border-radius:8px}
+  nav.tabs a:hover{color:var(--accent-text)}
+  nav.tabs a[aria-current]{background:var(--accent-soft);color:var(--accent-text);font-weight:600}
+  a{color:var(--accent-text)}
+  :focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
   .filestatus{font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--warn)}
-  .dot.on{background:#5fc28a}
+  .dot.on{background:var(--ok)}
   main{max-width:1280px;margin:0 auto;padding:20px 28px 60px}
   .banner{background:#fff4e5;border:1px solid #f0c992;color:#7a4a0c;padding:10px 14px;border-radius:var(--radius);margin-bottom:16px;font-size:14px}
   .banner[hidden]{display:none}
   button,.btn{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
-  button:hover{border-color:#bfb6a8}
   button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
   button.primary:hover{filter:brightness(1.08)}
-  button.ghost{background:transparent;color:#fff;border-color:#5a5047}
+  button.ghost{color:var(--ink)}
+  button.ghost:hover,button:hover{border-color:var(--accent)}
   button.danger{color:var(--bad)}
   .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:18px}
   .toolbar label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
@@ -51,7 +56,7 @@
   th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
   th{font-size:12px;color:var(--muted);font-weight:600;cursor:pointer;user-select:none;white-space:nowrap}
   th.nosort{cursor:default}
-  tbody tr:hover{background:#faf8f4;cursor:pointer}
+  tbody tr:hover{background:#f2fafa;cursor:pointer}
   td.date{white-space:nowrap;font-variant-numeric:tabular-nums}
   td .det{color:var(--muted);font-size:13px;white-space:pre-line}
   td .urls a{display:block;font-size:12px;color:var(--c1);word-break:break-all}
@@ -64,7 +69,7 @@
   .ver{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
   .empty{padding:30px;text-align:center;color:var(--muted)}
   dialog{border:none;border-radius:14px;padding:0;width:min(680px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
-  dialog::backdrop{background:rgba(30,25,20,.45)}
+  dialog::backdrop{background:rgba(0,43,56,.45)}
   dialog form{padding:22px 24px}
   dialog h3{margin:0 0 14px;font-size:18px}
   .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -75,9 +80,10 @@
   .plugin-only[hidden]{display:none}
   .req{color:var(--bad)}
   .actions{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
-  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2b2520;color:#fff;padding:9px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#002b38;color:#fff;padding:9px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
   .toast.show{opacity:1}
   #report{display:none}
+  main .card{min-width:0;overflow-x:auto}
   @media (max-width:900px){.grid2{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}}
 
   /* ---------- Print: monthly report only ---------- */
@@ -102,10 +108,13 @@
 </head>
 <body>
 <header class="top">
-  <div>
+  <div class="brand">
+    <img src="/logo.png" alt="Rattinan Clinic" width="868" height="206">
+    <div>
     <h1>บันทึกการแก้ไขเว็บไซต์ &amp; อัปเดตปลั๊กอิน</h1>
     <div class="sub">rattinan.com — เว็บไทย (TH) และอังกฤษ (EN)</div>
     <nav class="tabs" aria-label="เมนูหลัก"><a href="/" aria-current="page">บันทึกการแก้ไข</a><a href="/plugins.html">Plugin</a></nav>
+    </div>
   </div>
   <div class="filestatus">
     <span class="dot" id="fileDot"></span><span id="fileLabel">กำลังเชื่อมต่อ…</span>
@@ -383,7 +392,7 @@ function renderMonthly(f){
   let g = '';
   for (let v = 0; v <= max; v += step){
     const yy = H - pb - (v / max) * (H - pb - pt);
-    g += `<line x1="${pl}" x2="${W}" y1="${yy}" y2="${yy}" stroke="#ece8e1"/><text x="${pl-6}" y="${yy+4}" font-size="11" text-anchor="end" fill="#888">${v}</text>`;
+    g += `<line x1="${pl}" x2="${W}" y1="${yy}" y2="${yy}" stroke="#e3eaea"/><text x="${pl-6}" y="${yy+4}" font-size="11" text-anchor="end" fill="#888">${v}</text>`;
   }
   months.forEach((mo, i) => {
     let yy = H - pb; const x = pl + i * bw + bw * 0.18, w = bw * 0.64;
@@ -406,7 +415,7 @@ function renderBars(sel, items){
   $(sel).innerHTML = items.map(([l, v, c]) => `
     <div style="display:grid;grid-template-columns:120px 1fr 28px;align-items:center;gap:8px;font-size:13px;margin:5px 0">
       <span>${esc(l)}</span>
-      <span style="background:#f1eee8;border-radius:4px;height:12px"><span style="display:block;height:12px;border-radius:4px;width:${v/max*100}%;background:${c}"></span></span>
+      <span style="background:#eaf0f0;border-radius:4px;height:12px"><span style="display:block;height:12px;border-radius:4px;width:${v/max*100}%;background:${c}"></span></span>
       <span style="text-align:right;font-variant-numeric:tabular-nums">${v}</span>
     </div>`).join('');
 }
