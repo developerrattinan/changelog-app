@@ -41,9 +41,11 @@ test('writing needs the scan token; the login cookie cannot write', async () => 
   assert.equal((await call('POST', { body, headers: { authorization: 'Bearer wrong' } })).code, 401);
 });
 test('a missing or short SCAN_TOKEN on the server refuses every write', async () => {
-  for (const t of ['', 'short']){
+  for (const [t, reason] of [['', /missing/], ['short', /too short/]]){
     process.env.SCAN_TOKEN = t;
-    assert.equal((await call('POST', { body: scan('2026-12-08T09:58:00Z'), headers: { authorization: 'Bearer ' + t } })).code, 500);
+    const r = await call('POST', { body: scan('2026-12-08T09:58:00Z'), headers: { authorization: 'Bearer ' + t } });
+    assert.equal(r.code, 500);
+    assert.match(r.body.error, reason);
   }
   process.env.SCAN_TOKEN = TOKEN;
 });

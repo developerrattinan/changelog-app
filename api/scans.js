@@ -18,8 +18,9 @@ export default handle(async (req, res) => {
   }
 
   if (req.method === 'POST'){
-    const token = process.env.SCAN_TOKEN || '';
-    if (token.length < 32) return res.status(500).json({ error: 'SCAN_TOKEN is not set on the server (at least 32 characters)' });
+    const token = (process.env.SCAN_TOKEN || '').trim();
+    if (!token) return res.status(500).json({ error: 'SCAN_TOKEN is missing in this deployment. Add it for Production, then Redeploy.' });
+    if (token.length < 32) return res.status(500).json({ error: 'SCAN_TOKEN is too short (at least 32 characters). Edit its value, then Redeploy.' });
     const sent = (req.headers.authorization || '').replace(/^Bearer /, '');
     if (!sameText(sent, token)) return res.status(401).json({ error: 'Invalid scan token' });
     const scan = normalizeScan(typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body);
