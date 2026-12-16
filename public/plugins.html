@@ -42,6 +42,7 @@
   .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}
   .kpi{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--k,var(--accent));border-radius:var(--radius);padding:14px 16px}
   .kpi .v{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+  .kpi .v .txt{font-size:18px;white-space:nowrap}
   .kpi .l{font-size:13px;color:var(--muted)}
   .kpi:nth-child(5n+2){--k:var(--navy)} .kpi:nth-child(5n+3){--k:var(--blue)} .kpi:nth-child(5n+4){--k:var(--yellow)} .kpi:nth-child(5n){--k:var(--pink)}
   .kpi.wp{background:var(--navy);border-color:var(--navy);border-top-color:var(--accent)} .kpi.wp .v{color:#fff} .kpi.wp .l{color:var(--sand)}
@@ -261,9 +262,12 @@ function renderKpis(){
   const s = data.scan;
   const count = f => s.plugins.filter(f).length;
   const wp = s.wordpress || {}, wpDiffers = wp.th && wp.en && wp.th !== wp.en;
+  // A complete scan that found no number means the site hides it; a failed or older scan simply doesn't know.
+  const noVer = s.wordpress && !s.issues.some(i => i.area === 'Scan') ? 'ซ่อนเวอร์ชัน' : 'ไม่ทราบ';
+  const wpVer = v => v ? esc(v) : `<span class="txt">${noVer}</span>`;
   $('#kpis').innerHTML = [
-    ['WordPress TH', esc(wp.th || 'ไม่ทราบ'), wpDiffers ? 'wp bad' : 'wp'],
-    ['WordPress EN', esc(wp.en || 'ไม่ทราบ'), wpDiffers ? 'wp bad' : 'wp'],
+    ['WordPress TH', wpVer(wp.th), wpDiffers ? 'wp bad' : 'wp'],
+    ['WordPress EN', wpVer(wp.en), wpDiffers ? 'wp bad' : 'wp'],
     ['Plugin ที่พบ', s.plugins.length],
     ['เวอร์ชันไม่ตรงกัน', count(p => p.status === 'Both - version differs')],
     ['มีฝั่งเดียว', count(p => / only$/.test(p.status))],
